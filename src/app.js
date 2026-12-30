@@ -90,6 +90,7 @@ function setReceivedMessage(message, checksum, target = "simulation") {
   } else {
     elements.cameraResult.hidden = false;
     elements.cameraResultText.textContent = message;
+    elements.receiverCrc.textContent = `CRC-8 · 0x${checksum.toString(16).padStart(2, "0").toUpperCase()} ✓`;
     elements.receiverLink.textContent = "Message verified";
     elements.receiverLink.classList.add("good-readout");
     $("#camera-signal").textContent = "SIGNAL STRONG";
@@ -210,6 +211,9 @@ function cameraStatus({ state, message }) {
   elements.cameraState.textContent = labels[state] ?? state.toUpperCase();
   elements.receiverLink.textContent = message;
   elements.receiverLink.classList.toggle("good-readout", state === "received");
+  if (state === "error") {
+    elements.receiverCrc.textContent = message.includes("Checksum mismatch") ? "CRC-8 · mismatch" : "CRC-8 · waiting";
+  }
   if (state === "calibrated" || state === "error") elements.calibrate.disabled = !camera;
   if (state === "receiving") setStatus(elements.receiverStatus, "RECEIVING", "active");
   else if (state === "received") setStatus(elements.receiverStatus, "RECEIVED", "active");
@@ -336,5 +340,5 @@ document.querySelectorAll(".main-nav a").forEach((link) => link.addEventListener
 
 buildFrame();
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js").catch((error) => console.error("Offline cache setup failed:", error)));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=5").catch((error) => console.error("Offline cache setup failed:", error)));
 }

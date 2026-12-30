@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#090d13">
     <meta name="description" content="An offline-first visible light communication demo. Send messages through an LED and receive them with a camera.">
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css?v=5">
     <title>Invisible Internet — Send it with light</title>
   </head>
   <body>
@@ -17,6 +17,7 @@
         <span>invisible<span class="brand-light">internet</span></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a>
         <a href="#how-it-works">How it works</a>
         <a href="#demo">Live lab</a>
         <a href="#technology">Technology</a>
@@ -30,11 +31,11 @@
       <section class="hero section-shell" id="home">
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-dot"></span> A different kind of connection</div>
-          <h1>The internet,<br>in a <span class="gradient-text">new light.</span></h1>
+          <h1>The Internet,<br>In a <span class="gradient-text">New Light.</span></h1>
           <p class="hero-lede">What if the light around you could carry a message? Explore visible light communication — an LED sends data as timed pulses, and a camera brings it back to life.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#demo">Try the live lab <span aria-hidden="true">→</span></a>
-            <a class="button button-quiet" href="#how-it-works"><span class="play-icon" aria-hidden="true">▶</span> See how it works</a>
+            <a class="button button-primary" href="#demo">Explore live demo <span aria-hidden="true">→</span></a>
+            <a class="button button-quiet" href="#technology"><span class="play-icon" aria-hidden="true">▶</span> Discover technology</a>
           </div>
           <div class="hero-proof"><span class="proof-icon">◎</span><span>Works offline</span><span class="proof-separator">·</span><span>No radio required</span><span class="proof-separator">·</span><span>Open source demo</span></div>
         </div>
@@ -120,7 +121,7 @@
       <section class="section-shell section-pad technology-section" id="technology">
         <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> Under the hood</div><h2>A small protocol.<br><span class="gradient-text">A real signal.</span></h2></div><p>This demo uses a deliberately simple on-off keying (OOK) protocol. The sender and receiver share a frame format, a bit timing, and a way to spot corruption.</p></div>
         <div class="protocol-layout">
-          <div class="protocol-card"><div class="protocol-title"><span>FRAME FORMAT</span><span>max 64 payload bytes</span></div><div class="frame-diagram"><div><small>PREAMBLE</small><b>D5 AA D5</b></div><div><small>LENGTH</small><b>1 byte</b></div><div class="payload-field"><small>UTF-8 MESSAGE</small><b>0–64 bytes</b></div><div><small>CHECKSUM</small><b>CRC-8</b></div></div><p>Alternating preamble edges help find frame start. The receiver reads one bit at the center of each 240 ms slot, then checks the payload before displaying it.</p><img class="protocol-visual" src="/assets/bitstream.svg" alt="Binary sequence represented as LED on and off light pulses">
+          <div class="protocol-card"><div class="protocol-title"><span>FRAME FORMAT</span><span>max 64 payload bytes</span></div><div class="frame-diagram"><div><small>PREAMBLE</small><b>D5 AA D5</b></div><div><small>LENGTH</small><b>1 byte</b></div><div class="payload-field"><small>UTF-8 MESSAGE</small><b>0–64 bytes</b></div><div><small>CHECKSUM</small><b>CRC-8</b></div></div><p>Alternating preamble edges help find frame start. The receiver reads one bit at the center of each 240 ms slot, then checks the payload before displaying it.</p><img class="protocol-visual" src="./assets/bitstream.svg" alt="Binary sequence represented as LED on and off light pulses">
           </div>
           <div class="facts-stack">
             <article class="fact-card"><span class="fact-symbol">⌁</span><div><h3>Camera-friendly timing</h3><p>At 240 ms per bit (about 4 bit/s), the demo favors readability over speed. Keep the LED steady in the selected region and close to the camera.</p></div></article>
@@ -129,26 +130,39 @@
           </div>
         </div>
         <div class="diagram-pair">
-          <img src="/assets/architecture.svg" alt="Architecture diagram showing a sender, visible light link and camera receiver without a network">
-          <img src="/assets/camera-detection.svg" alt="Camera region-of-interest brightness sampling, ambient baseline and signal threshold">
+          <img src="./assets/architecture.svg" alt="Architecture diagram showing a sender, visible light link and camera receiver without a network">
+          <img src="./assets/camera-detection.svg" alt="Camera region-of-interest brightness sampling, ambient baseline and signal threshold">
         </div>
         <div class="advantages-row"><span>WHY LIGHT?</span><article><b>No radio link</b><small>Optical data path; no Wi-Fi or Bluetooth transmission.</small></article><article><b>Uses familiar hardware</b><small>LEDs send; cameras are already built into many devices.</small></article><article><b>Spatial reuse</b><small>Focused light can serve a small area without sharing radio spectrum.</small></article></div>
         <div class="applications"><span>WHERE VLC CAN HELP</span><div><b>Indoor positioning</b><b>Device pairing</b><b>Education & demos</b><b>RF-sensitive spaces</b></div></div>
+        <div class="stack-block">
+          <div class="stack-heading"><span class="eyebrow"><span class="eyebrow-dot"></span> Technology stack</span><p>A deliberately lightweight build: no framework, backend, or external runtime dependencies.</p></div>
+          <div class="stack-grid">
+            <article class="stack-card"><span>01 / INTERFACE</span><h3>HTML · CSS · JavaScript</h3><p>Native browser APIs power the responsive UI, live frame preview, animation, and offline shell.</p></article>
+            <article class="stack-card"><span>02 / PROTOCOL</span><h3>UTF-8 · OOK · CRC-8</h3><p>One shared byte frame drives both the end-to-end simulation and ESP32 optical transmission.</p></article>
+            <article class="stack-card"><span>03 / HARDWARE</span><h3>ESP32 · Arduino C++</h3><p>Web Serial sends the encoded frame over USB; GPIO 18 drives a current-limited LED.</p></article>
+            <article class="stack-card"><span>04 / RECEIVER</span><h3>Camera · Canvas · PWA</h3><p>Camera pixels are sampled in-browser; a service worker caches the app for offline use.</p></article>
+          </div>
+        </div>
+        <div class="specs-grid">
+          <article class="specs-card"><span class="eyebrow">PROJECT SPECIFICATIONS</span><dl><div><dt>Optical modulation</dt><dd>On-off keying</dd></div><div><dt>Bit interval</dt><dd>240 ms · ~4.17 bit/s</dd></div><div><dt>Frame</dt><dd>D5 AA D5 + length + payload + CRC-8</dd></div><div><dt>Payload</dt><dd>1–64 UTF-8 bytes</dd></div><div><dt>Hardware link</dt><dd>ESP32 GPIO 18 · USB serial 115200 baud</dd></div></dl></article>
+          <article class="specs-card limitations-card"><span class="eyebrow">LIMITATIONS & NEXT STEPS</span><p>This is a low-rate learning prototype, not a secure or reliable production link. Camera cadence, auto-exposure, motion, and ambient flicker can corrupt a frame; CRC detects accidental errors but does not correct them.</p><div class="roadmap-tags"><span>Clock recovery</span><span>Error correction</span><span>Adaptive exposure</span><span>Indoor positioning</span><span>Optical pairing</span></div></article>
+        </div>
       </section>
 
       <section class="hardware-section" id="hardware">
         <div class="section-shell section-pad">
           <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> Build the real thing</div><h2>From browser to <span class="gradient-text">breadboard.</span></h2></div><p>The ESP32 transmits the same framed bytes over a low-voltage LED. Connect by USB; the receiving phone still uses its camera — no Wi-Fi or Bluetooth needed.</p></div>
-          <div class="hardware-grid"><div class="hardware-diagram"><img src="/assets/wiring.svg" alt="Wiring diagram: ESP32 GPIO 18 through a 220 ohm resistor to an LED and ground"><div class="diagram-caption"><span>LOW-VOLTAGE LED DRIVER</span><span>5 V USB · GPIO 18</span></div></div>
-            <div class="hardware-copy"><div class="hardware-warning"><span>!</span><p><strong>Use only a low-voltage LED circuit.</strong> Never connect an ESP32 or breadboard circuit to mains voltage or a household bulb.</p></div><div class="hardware-requirements"><h3>What you’ll need</h3><ul><li>ESP32 development board with USB data cable</li><li>Standard LED and 220–330 Ω resistor</li><li>Breadboard and jumper wires</li><li>Phone or laptop with a camera</li></ul></div><a class="button button-outline" href="/docs/hardware.md" target="_blank" rel="noreferrer">Read the hardware guide <span aria-hidden="true">↗</span></a><a class="firmware-link" href="/firmware/esp32_vlc_sender/esp32_vlc_sender.ino">View ESP32 firmware <span aria-hidden="true">↗</span></a></div>
+          <div class="hardware-grid"><div class="hardware-diagram"><img src="./assets/wiring.svg" alt="Wiring diagram: ESP32 GPIO 18 through a 220 ohm resistor to an LED and ground"><div class="diagram-caption"><span>LOW-VOLTAGE LED DRIVER</span><span>3.3 V GPIO · 5 V USB POWER</span></div></div>
+            <div class="hardware-copy"><div class="hardware-warning"><span>!</span><p><strong>Use only a low-voltage LED circuit.</strong> Never connect an ESP32 or breadboard circuit to mains voltage or a household bulb.</p></div><div class="hardware-requirements"><h3>What you’ll need</h3><ul><li>ESP32 development board with USB data cable</li><li>Standard LED and 220–330 Ω resistor</li><li>Breadboard and jumper wires</li><li>Phone or laptop with a camera</li></ul></div><a class="button button-outline" href="./docs/hardware.md" target="_blank" rel="noreferrer">Read the hardware guide <span aria-hidden="true">↗</span></a><a class="firmware-link" href="./firmware/esp32_vlc_sender/esp32_vlc_sender.ino">View ESP32 firmware <span aria-hidden="true">↗</span></a></div>
           </div>
         </div>
       </section>
 
       <section class="closing section-shell"><div class="closing-glow"></div><div class="eyebrow"><span class="eyebrow-dot"></span> Curious what else light can do?</div><h2>Make a little light.<br><span class="gradient-text">Send a big idea.</span></h2><a class="button button-primary" href="#demo">Try the light lab <span aria-hidden="true">→</span></a><span class="closing-caption">A hands-on VLC learning project · built to work offline</span></section>
     </main>
-    <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>invisible<span class="brand-light">internet</span></span></a><span>LIGHT IN. INFORMATION OUT.</span><a href="#home">Back to top ↑</a></footer>
+    <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>invisible<span class="brand-light">internet</span></span></a><span>LIGHT IN. INFORMATION OUT.</span><a href="https://github.com/adnansunnykhan32-pixel/Invisible_Internet_Project" target="_blank" rel="noreferrer">Open-source project ↗</a><a href="#home">Back to top ↑</a></footer>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="/src/app.js"></script>
+    <script type="module" src="./src/app.js?v=5"></script>
   </body>
 </html>

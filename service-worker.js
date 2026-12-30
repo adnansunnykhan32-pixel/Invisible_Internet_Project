@@ -1,21 +1,21 @@
-const CACHE_NAME = "invisible-internet-v2";
+const CACHE_NAME = "invisible-internet-v5";
 const APP_SHELL = [
-  "/",
-  "/index.html",
-  "/styles.css",
-  "/manifest.webmanifest",
-  "/src/app.js",
-  "/src/protocol.js",
-  "/src/simulation.js",
-  "/src/receiver.js",
-  "/assets/favicon.svg",
-  "/assets/bitstream.svg",
-  "/assets/architecture.svg",
-  "/assets/camera-detection.svg",
-  "/assets/wiring.svg",
-  "/docs/hardware.md",
-  "/firmware/esp32_vlc_sender/esp32_vlc_sender.ino",
-];
+  "./",
+  "./index.html",
+  "./styles.css?v=5",
+  "./manifest.webmanifest",
+  "./src/app.js?v=5",
+  "./src/protocol.js",
+  "./src/simulation.js",
+  "./src/receiver.js",
+  "./assets/favicon.svg",
+  "./assets/bitstream.svg",
+  "./assets/architecture.svg",
+  "./assets/camera-detection.svg",
+  "./assets/wiring.svg",
+  "./docs/hardware.md",
+  "./firmware/esp32_vlc_sender/esp32_vlc_sender.ino",
+].map((path) => new URL(path, self.registration.scope).href);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
@@ -36,7 +36,7 @@ self.addEventListener("fetch", (event) => {
       caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
       return response;
     }).catch(() => {
-      if (request.mode === "navigate") return caches.match("/index.html");
+      if (request.mode === "navigate") return caches.match(new URL("./index.html", self.registration.scope).href);
       throw new Error(`Offline resource unavailable: ${new URL(request.url).pathname}`);
     });
   }));
