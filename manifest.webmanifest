@@ -1,0 +1,13 @@
+{
+  "name": "Invisible Internet — Visible Light Communication",
+  "short_name": "Invisible Internet",
+  "description": "An offline-first visible light communication experiment.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090d13",
+  "theme_color": "#090d13",
+  "icons": [
+    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

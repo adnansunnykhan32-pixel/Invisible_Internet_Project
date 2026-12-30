@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d13">
+    <meta name="description" content="An offline-first visible light communication demo. Send messages through an LED and receive them with a camera.">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Invisible Internet — Send it with light</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Invisible Internet home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>invisible<span class="brand-light">internet</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#demo">Live lab</a>
+        <a href="#technology">Technology</a>
+        <a href="#hardware">Hardware</a>
+      </nav>
+      <a class="nav-cta" href="#demo">Open the lab <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+    </header>
+
+    <main>
+      <section class="hero section-shell" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> A different kind of connection</div>
+          <h1>The internet,<br>in a <span class="gradient-text">new light.</span></h1>
+          <p class="hero-lede">What if the light around you could carry a message? Explore visible light communication — an LED sends data as timed pulses, and a camera brings it back to life.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#demo">Try the live lab <span aria-hidden="true">→</span></a>
+            <a class="button button-quiet" href="#how-it-works"><span class="play-icon" aria-hidden="true">▶</span> See how it works</a>
+          </div>
+          <div class="hero-proof"><span class="proof-icon">◎</span><span>Works offline</span><span class="proof-separator">·</span><span>No radio required</span><span class="proof-separator">·</span><span>Open source demo</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of an LED sending light pulses to a phone camera">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-caption caption-sender"><span class="caption-icon">⌁</span><span><b>LED transmitter</b><small>pulsing light carries data</small></span></div>
+          <div class="hero-caption caption-receiver"><span class="caption-icon">▣</span><span><b>Camera receiver</b><small>light becomes a message</small></span></div>
+          <div class="light-beam"><span class="beam-core"></span><span class="beam-pulse pulse-a"></span><span class="beam-pulse pulse-b"></span><span class="beam-pulse pulse-c"></span></div>
+          <div class="lamp">
+            <div class="lamp-halo"></div><div class="lamp-head"><span></span></div><div class="lamp-neck"></div><div class="lamp-base"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-frame"><div class="phone-camera"></div><div class="phone-screen">
+              <span class="phone-label">MESSAGE RECEIVED</span>
+              <span class="phone-message">Hello, light<span class="cursor">_</span></span>
+              <span class="phone-signal"><i></i><i></i><i></i><i></i><i></i><small>STRONG SIGNAL</small></span>
+            </div></div>
+          </div>
+          <div class="hero-float float-bit">01001000 <span>→</span> H</div>
+          <div class="hero-float float-frequency"><span class="tiny-wave">⌁</span> 4 bits / second</div>
+        </div>
+        <div class="hero-bottom"><span>01 — LIGHT IS THE MEDIUM</span><span class="scroll-hint">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
+      </section>
+
+      <section class="intro-strip" aria-label="Project highlights">
+        <div class="section-shell strip-inner"><span class="strip-label">A pocket-sized exploration of</span><span>VISIBLE LIGHT COMMUNICATION</span><span class="strip-divider">/</span><span>CAMERA-BASED OPTICS</span><span class="strip-divider">/</span><span>OFFLINE DATA</span></div>
+      </section>
+
+      <section class="section-shell explainer section-pad" id="how-it-works">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span> The idea is simple</div><h2>Light does more<br>than <span class="gradient-text">light up a room.</span></h2></div>
+          <p>Visible light communication (VLC) encodes data in changes of brightness. This camera-friendly demo blinks slowly enough to follow; higher-speed VLC needs faster optical hardware.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><div class="step-top"><span class="step-index">01</span><span class="step-glyph glyph-message">Aa</span></div><h3>Start with a message</h3><p>Your text is converted into bytes, framed with a sync pattern, and protected with a checksum.</p><div class="step-visual text-visual"><span>“Hello, light”</span><span class="visual-arrow">↓</span><code>48 65 6C 6C 6F…</code></div></article>
+          <article class="step-card"><div class="step-top"><span class="step-index">02</span><span class="step-glyph glyph-wave">⌁</span></div><h3>Flash it as binary</h3><p>A low-voltage LED switches on for 1 and off for 0. The sequence travels as visible light.</p><div class="step-visual pulse-visual"><div class="mini-pulse"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><code>1&nbsp; 0&nbsp; 1&nbsp; 0&nbsp; 1&nbsp; 0&nbsp; 1&nbsp; 0</code></div></article>
+          <article class="step-card"><div class="step-top"><span class="step-index">03</span><span class="step-glyph glyph-camera">▣</span></div><h3>Catch it on camera</h3><p>A selected camera region is sampled for brightness. The receiver finds the preamble, checks the frame, and rebuilds your message.</p><div class="step-visual camera-visual"><span class="camera-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="visual-arrow">→</span><code>“Hello, light”</code></div></article>
+        </div>
+        <div class="note-banner"><span class="note-mark">✳</span><p><strong>Light only. No network connection.</strong> The simulation runs entirely in your browser. The hardware path sends data over a USB cable to the LED — the message itself travels through light.</p><a href="#technology">Explore the protocol <span aria-hidden="true">→</span></a></div>
+      </section>
+
+      <section class="lab-section" id="demo">
+        <div class="section-shell section-pad">
+          <div class="section-heading lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> Your turn</div><h2>Welcome to the <span class="gradient-text">light lab.</span></h2></div><p>Try a complete round trip in simulation, or connect an ESP32 transmitter and receive its light with a camera.</p></div>
+          <div class="lab-toolbar">
+            <div class="lab-tabs" role="tablist" aria-label="Lab mode">
+              <button class="lab-tab is-active" id="simulation-tab" type="button" role="tab" aria-selected="true" aria-controls="lab-panel" data-mode="simulation"><span>◉</span> Simulation</button>
+              <button class="lab-tab" id="hardware-tab" type="button" role="tab" aria-selected="false" aria-controls="lab-panel" data-mode="hardware"><span>⌘</span> Hardware lab</button>
+            </div>
+            <span class="offline-label"><i></i> Runs locally in your browser</span>
+          </div>
+          <div class="lab-panel" id="lab-panel" role="tabpanel" aria-labelledby="simulation-tab">
+            <div class="lab-device sender-device">
+              <div class="device-heading"><div class="device-icon sender-icon">↗</div><div><span class="device-kicker">DEVICE 01</span><h3>Sender</h3></div><span class="device-state" id="sender-status"><i></i> READY</span></div>
+              <label for="message-input" class="field-label">Your message <span>UTF-8 · 64 bytes max</span></label>
+              <textarea id="message-input" rows="3" maxlength="64" placeholder="Type a message to send through light…" spellcheck="false">Hello, light</textarea>
+              <div class="message-meta"><span id="char-count">11 / 64 bytes</span><span id="message-error" class="inline-error" role="alert"></span></div>
+              <div class="binary-preview"><div class="preview-header"><span>ENCODED FRAME</span><button type="button" class="copy-binary" id="copy-binary">Copy</button></div><code id="binary-output" aria-live="polite"></code></div>
+              <div class="sender-actions"><button class="button button-primary transmit-button" id="transmit-button" type="button">Transmit message <span aria-hidden="true">↗</span></button><button class="button button-outline" id="serial-button" type="button" hidden>Connect ESP32</button></div>
+              <div class="transmit-progress" id="transmit-progress" hidden><div class="progress-label"><span id="transmit-label">Encoding frame…</span><span id="transmit-percent">0%</span></div><div class="progress-track"><span id="transmit-bar"></span></div></div>
+              <p class="device-hint" id="sender-hint">Simulation sends each bit through a timed virtual light signal.</p>
+            </div>
+            <div class="signal-bridge"><div class="bridge-line"></div><span class="bridge-dot dot-left"></span><span class="bridge-dot dot-right"></span><div class="bridge-symbol">⌁</div><span class="bridge-caption">LIGHT, NOT RADIO</span></div>
+            <div class="lab-device receiver-device">
+              <div class="device-heading"><div class="device-icon receiver-icon">▣</div><div><span class="device-kicker">DEVICE 02</span><h3>Receiver</h3></div><span class="device-state" id="receiver-status"><i></i> STANDBY</span></div>
+              <div class="receiver-mode" id="simulation-receiver">
+                <div class="receiver-screen simulation-screen"><div class="screen-topline"><span>OPTICAL LINK</span><span><i></i> SIMULATED</span></div><div class="sim-wave" id="sim-wave" aria-label="Live simulated light intensity"><span></span></div><div class="screen-empty" id="receive-placeholder"><span class="receiver-rings">◎</span><strong>Ready to receive</strong><small>Transmit a message to see it arrive here.</small></div><div class="received-message" id="received-message" hidden><span>DECODED MESSAGE</span><p id="received-text"></p></div><div class="screen-footer"><span id="signal-quality">SIGNAL —</span><span id="received-checksum">CRC —</span></div></div>
+              </div>
+              <div class="receiver-mode camera-mode" id="camera-receiver" hidden>
+                <div class="camera-stage"><video id="camera-video" playsinline muted></video><canvas id="camera-overlay" aria-label="Camera preview. Tap or click the LED position to select the detection region."></canvas><div class="camera-placeholder" id="camera-placeholder"><span>▣</span><strong>Camera is off</strong><small>Allow camera access to start receiving.</small></div></div>
+                <div class="camera-controls"><button class="button button-outline" type="button" id="camera-button">Start camera</button><button class="button button-quiet compact-button" type="button" id="calibrate-button" disabled>Calibrate with LED off</button></div>
+                <p class="camera-instructions">Allow camera access, point at the LED, then tap its position in the preview to select a detection region.</p>
+                <div class="camera-readout"><span id="camera-state">CAMERA OFF</span><span id="camera-signal">SIGNAL —</span></div>
+                <div class="received-message camera-result" id="camera-result" hidden><span>DECODED MESSAGE</span><p id="camera-result-text"></p></div>
+              </div>
+              <div class="receiver-foot"><span>Frame check <b id="receiver-crc">CRC-8 · waiting</b></span><span>Link <b id="receiver-link">No signal yet</b></span></div>
+            </div>
+          </div>
+          <p class="lab-disclaimer" id="mode-description">Simulation proves the entire encoding and decoding path without hardware. For real optical reception, use Hardware lab mode on a camera-enabled browser over HTTPS or localhost.</p>
+        </div>
+      </section>
+
+      <section class="section-shell section-pad technology-section" id="technology">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> Under the hood</div><h2>A small protocol.<br><span class="gradient-text">A real signal.</span></h2></div><p>This demo uses a deliberately simple on-off keying (OOK) protocol. The sender and receiver share a frame format, a bit timing, and a way to spot corruption.</p></div>
+        <div class="protocol-layout">
+          <div class="protocol-card"><div class="protocol-title"><span>FRAME FORMAT</span><span>max 64 payload bytes</span></div><div class="frame-diagram"><div><small>PREAMBLE</small><b>D5 AA D5</b></div><div><small>LENGTH</small><b>1 byte</b></div><div class="payload-field"><small>UTF-8 MESSAGE</small><b>0–64 bytes</b></div><div><small>CHECKSUM</small><b>CRC-8</b></div></div><p>Alternating preamble edges help find frame start. The receiver reads one bit at the center of each 240 ms slot, then checks the payload before displaying it.</p><img class="protocol-visual" src="/assets/bitstream.svg" alt="Binary sequence represented as LED on and off light pulses">
+          </div>
+          <div class="facts-stack">
+            <article class="fact-card"><span class="fact-symbol">⌁</span><div><h3>Camera-friendly timing</h3><p>At 240 ms per bit (about 4 bit/s), the demo favors readability over speed. Keep the LED steady in the selected region and close to the camera.</p></div></article>
+            <article class="fact-card"><span class="fact-symbol">◌</span><div><h3>Ambient light matters</h3><p>Calibrate with the transmitter LED off. The receiver compares brightness against a baseline and hysteresis threshold; avoid flickering room lights and moving the camera.</p></div></article>
+            <article class="fact-card"><span class="fact-symbol">⛨</span><div><h3>Not a secure channel</h3><p>CRC-8 catches accidental errors, not tampering. VLC is line-of-sight here, but nearby cameras may still observe the signal. Don’t send sensitive data.</p></div></article>
+          </div>
+        </div>
+        <div class="diagram-pair">
+          <img src="/assets/architecture.svg" alt="Architecture diagram showing a sender, visible light link and camera receiver without a network">
+          <img src="/assets/camera-detection.svg" alt="Camera region-of-interest brightness sampling, ambient baseline and signal threshold">
+        </div>
+        <div class="advantages-row"><span>WHY LIGHT?</span><article><b>No radio link</b><small>Optical data path; no Wi-Fi or Bluetooth transmission.</small></article><article><b>Uses familiar hardware</b><small>LEDs send; cameras are already built into many devices.</small></article><article><b>Spatial reuse</b><small>Focused light can serve a small area without sharing radio spectrum.</small></article></div>
+        <div class="applications"><span>WHERE VLC CAN HELP</span><div><b>Indoor positioning</b><b>Device pairing</b><b>Education & demos</b><b>RF-sensitive spaces</b></div></div>
+      </section>
+
+      <section class="hardware-section" id="hardware">
+        <div class="section-shell section-pad">
+          <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> Build the real thing</div><h2>From browser to <span class="gradient-text">breadboard.</span></h2></div><p>The ESP32 transmits the same framed bytes over a low-voltage LED. Connect by USB; the receiving phone still uses its camera — no Wi-Fi or Bluetooth needed.</p></div>
+          <div class="hardware-grid"><div class="hardware-diagram"><img src="/assets/wiring.svg" alt="Wiring diagram: ESP32 GPIO 18 through a 220 ohm resistor to an LED and ground"><div class="diagram-caption"><span>LOW-VOLTAGE LED DRIVER</span><span>5 V USB · GPIO 18</span></div></div>
+            <div class="hardware-copy"><div class="hardware-warning"><span>!</span><p><strong>Use only a low-voltage LED circuit.</strong> Never connect an ESP32 or breadboard circuit to mains voltage or a household bulb.</p></div><div class="hardware-requirements"><h3>What you’ll need</h3><ul><li>ESP32 development board with USB data cable</li><li>Standard LED and 220–330 Ω resistor</li><li>Breadboard and jumper wires</li><li>Phone or laptop with a camera</li></ul></div><a class="button button-outline" href="/docs/hardware.md" target="_blank" rel="noreferrer">Read the hardware guide <span aria-hidden="true">↗</span></a><a class="firmware-link" href="/firmware/esp32_vlc_sender/esp32_vlc_sender.ino">View ESP32 firmware <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing section-shell"><div class="closing-glow"></div><div class="eyebrow"><span class="eyebrow-dot"></span> Curious what else light can do?</div><h2>Make a little light.<br><span class="gradient-text">Send a big idea.</span></h2><a class="button button-primary" href="#demo">Try the light lab <span aria-hidden="true">→</span></a><span class="closing-caption">A hands-on VLC learning project · built to work offline</span></section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>invisible<span class="brand-light">internet</span></span></a><span>LIGHT IN. INFORMATION OUT.</span><a href="#home">Back to top ↑</a></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

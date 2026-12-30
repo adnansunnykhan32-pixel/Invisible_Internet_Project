@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="150" viewBox="0 0 720 150" fill="none">
+  <rect width="720" height="150" rx="6" fill="#0B1218"/>
+  <path d="M36 112H684" stroke="#2B383A"/>
+  <path d="M36 109V50H96V109H126V50H186V109H216V50H276V109H306V50H366V109H396V50H456V109H486V50H546V109H576V50H636V109H684" stroke="#B6F478" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M36 50H96M126 109H186M216 50H276M306 109H366M396 50H456M486 109H546M576 50H636" stroke="#B6F478" stroke-opacity=".2" stroke-width="14" stroke-linecap="round"/>
+  <g fill="#91A39B" font-family="monospace" font-size="12">
+    <text x="53" y="136">1</text><text x="143" y="136">0</text><text x="233" y="136">1</text><text x="323" y="136">0</text>
+    <text x="413" y="136">1</text><text x="503" y="136">0</text><text x="593" y="136">1</text>
+    <text x="36" y="28" fill="#B6F478" font-size="10" letter-spacing="2">LED INTENSITY · ON-OFF KEYING</text>
+  </g>
+  <g fill="#67E1D2" opacity=".8"><circle cx="66" cy="50" r="3"/><circle cx="156" cy="109" r="3"/><circle cx="246" cy="50" r="3"/><circle cx="336" cy="109" r="3"/><circle cx="426" cy="50" r="3"/><circle cx="516" cy="109" r="3"/><circle cx="606" cy="50" r="3"/></g>
+</svg>
