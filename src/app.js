@@ -340,5 +340,5 @@ document.querySelectorAll(".main-nav a").forEach((link) => link.addEventListener
 
 buildFrame();
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=5").catch((error) => console.error("Offline cache setup failed:", error)));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=6").catch((error) => console.error("Offline cache setup failed:", error)));
 }

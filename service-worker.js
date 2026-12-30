@@ -1,8 +1,8 @@
-const CACHE_NAME = "invisible-internet-v5";
+const CACHE_NAME = "invisible-internet-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=5",
+  "./styles.css?v=6",
   "./manifest.webmanifest",
   "./src/app.js?v=5",
   "./src/protocol.js",
